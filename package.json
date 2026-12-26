@@ -13,6 +13,8 @@
     "check": "tsc --noEmit",
     "version:bump": "node scripts/bump-version.mjs",
     "release:manifest": "node scripts/make-latest.mjs",
+    "desktop:dev": "cargo tauri dev",
+    "desktop:build": "cargo tauri build",
     "tauri": "tauri"
   },
   "engines": {

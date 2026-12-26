@@ -11,17 +11,26 @@ A local-first desktop command deck: a Tauri 2 shell with a React 19 deck, a neur
 
 ## Run and build
 
+Ultron is a desktop application: the UI runs inside a native Tauri window, not a browser. `npm run dev` only serves the UI for browser preview; the commands below open the real desktop window and build installers.
+
 ```sh
 npm install
-npm run dev          # Vite dev server on http://localhost:3000
-npm run tauri dev    # full desktop app with hot reload
+npm run desktop:dev  # full desktop app with hot reload (needs the Tauri CLI)
+npm run desktop:build   # native installer in src-tauri/target/release/bundle/
 npm run check        # TypeScript type check
 npm test             # Vitest unit tests
 npm run build        # type check + production frontend bundle in dist/
-CI=true npm run tauri build -- --bundles deb   # Linux .deb in src-tauri/target/release/bundle/deb/
 ```
 
-`npm run tauri build` also produces platform bundles on macOS (`.dmg`/`.app`) and Windows (`.msi`/`.exe`).
+The desktop scripts use the Rust Tauri CLI (`cargo tauri`). Install it once with:
+
+```sh
+cargo install tauri-cli --version "^2" --locked
+```
+
+`npm run tauri dev` / `npm run tauri build` work too when the npm `@tauri-apps/cli` binary runs on your machine. Bundles are platform-specific: Linux `.deb` (`src-tauri/tauri.conf.json`), Windows NSIS `.exe` and `.msi` (`src-tauri/tauri.windows.conf.json`), macOS `.app` and `.dmg` (`src-tauri/tauri.macos.conf.json`).
+
+On Windows, install Visual Studio Build Tools 2022 with the "Desktop development with C++" workload, Rust via rustup, and WebView2 Runtime (included on Windows 11); the first `npm run desktop:dev` compiles the Rust shell for several minutes before the window opens. If `cargo` is not recognized, add `%USERPROFILE%\.cargo\bin` to your PATH and restart the terminal.
 
 ## Model providers
 
