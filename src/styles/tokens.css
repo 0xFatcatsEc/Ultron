@@ -1,0 +1,91 @@
+:root {
+  --font-display: "Space Grotesk Variable", "Space Grotesk", "Avenir Next", "Segoe UI", sans-serif;
+  --font-text: "Manrope Variable", "Manrope", "Segoe UI", sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.75rem, 1.45rem + 1.2vw, 2.25rem);
+  --text-display: clamp(2.15rem, 1.35rem + 2.9vw, 4rem);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --radius-sm: 10px;
+  --radius-lg: 24px;
+
+  --motion-fast: 160ms;
+  --motion-slow: 320ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+  --topbar-h: 72px;
+  --content-max: 1440px;
+  --measure: 58ch;
+}
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0908;
+  --surface: #13100e;
+  --surface-2: #1b1613;
+  --text: #f5eee4;
+  --muted: #bdb0a1;
+  --faint: #a09385;
+  --border: rgba(245, 238, 228, 0.13);
+  --border-strong: rgba(245, 238, 228, 0.25);
+  --accent: #ff7048;
+  --accent-strong: #ff9272;
+  --accent-ink: #1e0a04;
+  --accent-soft: rgba(255, 112, 72, 0.13);
+  --success: #84e0b8;
+  --danger: #ff9d93;
+  --focus: #ffd0bc;
+  --glow: rgba(255, 96, 52, 0.16);
+  --grid-line: rgba(245, 238, 228, 0.05);
+  --orb-core: #fff4dc;
+  --orb-mid: #ff5a2b;
+  --orb-edge: #a81915;
+  --orb-spark: #ffc27d;
+  --orb-alert: #ffb3a8;
+  --scrim: rgba(5, 4, 3, 0.72);
+  --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 14px 32px rgba(0, 0, 0, 0.24);
+  --shadow-2: 0 30px 90px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3eee6;
+  --surface: #fcf9f4;
+  --surface-2: #ebe3d7;
+  --text: #1b1612;
+  --muted: #5b5046;
+  --faint: #6f6357;
+  --border: rgba(27, 22, 18, 0.14);
+  --border-strong: rgba(27, 22, 18, 0.28);
+  --accent: #b83512;
+  --accent-strong: #8f260b;
+  --accent-ink: #fff8f0;
+  --accent-soft: rgba(184, 53, 18, 0.1);
+  --success: #176b50;
+  --danger: #a5251b;
+  --focus: #9f270b;
+  --glow: rgba(232, 86, 40, 0.14);
+  --grid-line: rgba(27, 22, 18, 0.055);
+  --orb-core: #fff8e9;
+  --orb-mid: #ee5a28;
+  --orb-edge: #9e1f12;
+  --orb-spark: #eda24f;
+  --orb-alert: #b42318;
+  --scrim: rgba(38, 28, 20, 0.45);
+  --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 14px 30px rgba(74, 45, 25, 0.1);
+  --shadow-2: 0 30px 90px rgba(62, 35, 20, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+}

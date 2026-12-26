@@ -1,0 +1,83 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Ultron",
+  "version": "0.1.0",
+  "identifier": "ai.ultron.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:3000",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Ultron — Command Deck",
+        "width": 1240,
+        "height": 800,
+        "minWidth": 720,
+        "minHeight": 560,
+        "resizable": true,
+        "fullscreen": false,
+        "center": true,
+        "visible": true,
+        "focus": true,
+        "decorations": true
+      },
+      {
+        "label": "orb",
+        "url": "index.html?view=orb",
+        "title": "Ultron Orb",
+        "width": 260,
+        "height": 260,
+        "minWidth": 220,
+        "minHeight": 220,
+        "resizable": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "decorations": false,
+        "visible": false,
+        "focus": false,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src ipc: http://ipc.localhost; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+      "devCsp": "default-src 'self' http://localhost:3000 ws://localhost:3000; script-src 'self' 'unsafe-inline' 'unsafe-eval' http://localhost:3000; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src ipc: http://ipc.localhost http://localhost:3000 ws://localhost:3000",
+      "freezePrototype": true,
+      "capabilities": ["default"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["deb"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "category": "Productivity",
+    "shortDescription": "Local-first desktop command deck",
+    "longDescription": "Ultron is a local-first desktop command deck. Check your runtime, open a note, and save the session from one keyboard-first surface, with an ember neural orb that shows when the Rust bridge is working.",
+    "publisher": "Ultron contributors",
+    "copyright": "Copyright © 2026 Ultron contributors"
+  },
+  "plugins": {
+    "deep-link": {
+      "desktop": {
+        "schemes": ["ultron"]
+      }
+    },
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEJFRDgwN0FDMTA5MjREOTUKUldTVlRaSVFyQWZZdmo1OWFtOHAwUFF3MHVLMWErN1RjSFJXY3ZYYk9DaUZ0WFhtcVluWjJDVVIK",
+      "requireSignedVersion": true,
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}
